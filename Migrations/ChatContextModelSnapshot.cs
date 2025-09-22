@@ -3,7 +3,7 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using SignalRchatAppMCV.Data;
+using SignalRchatAppMCV.Db;
 
 #nullable disable
 
@@ -17,28 +17,10 @@ namespace SignalRchatAppMCV.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.9");
 
-            modelBuilder.Entity("SignalRchatAppMCV.Models.Chatappmodles+ChatRoom", b =>
+            modelBuilder.Entity("SignalRchatAppMCV.Db.Models.Message", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ChatRooms");
-                });
-
-            modelBuilder.Entity("SignalRchatAppMCV.Models.Chatappmodles+Message", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int?>("ChatRoomId")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Content")
@@ -53,63 +35,7 @@ namespace SignalRchatAppMCV.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ChatRoomId");
-
-                    b.HasIndex("UserId");
-
                     b.ToTable("Messages");
-                });
-
-            modelBuilder.Entity("SignalRchatAppMCV.Models.Chatappmodles+User", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("PlanId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("StorageLimit")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Users");
-                });
-
-            modelBuilder.Entity("SignalRchatAppMCV.Models.Chatappmodles+Message", b =>
-                {
-                    b.HasOne("SignalRchatAppMCV.Models.Chatappmodles+ChatRoom", "ChatRoom")
-                        .WithMany("Messages")
-                        .HasForeignKey("ChatRoomId");
-
-                    b.HasOne("SignalRchatAppMCV.Models.Chatappmodles+User", "User")
-                        .WithMany("Messages")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("ChatRoom");
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("SignalRchatAppMCV.Models.Chatappmodles+ChatRoom", b =>
-                {
-                    b.Navigation("Messages");
-                });
-
-            modelBuilder.Entity("SignalRchatAppMCV.Models.Chatappmodles+User", b =>
-                {
-                    b.Navigation("Messages");
                 });
 #pragma warning restore 612, 618
         }
