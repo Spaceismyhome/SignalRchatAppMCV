@@ -1,4 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using SignalRchatAppMCV.Hubs;
+using SignalRchatAppMCV.Models;
 
 namespace SignalRchatAppMCV
 {
@@ -7,6 +9,10 @@ namespace SignalRchatAppMCV
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddDbContext<Data.ChatContext>(options =>
+                options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
@@ -38,3 +44,4 @@ namespace SignalRchatAppMCV
         }
     }
 }
+
