@@ -1,30 +1,26 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using SignalRchatAppMCV.Data;
-using SignalRchatAppMCV.Models;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using SignalRchatAppMCV.Db;
 
-namespace SignalRchatAppMCV.Controllers
+namespace SignalRchatAppMCV.Controllers;
+
+[ApiController]
+[Route("api/messages")]
+public class MessagesController(ChatContext _context) : ControllerBase
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class MessagesController : ControllerBase
+    [HttpGet("{userId}")]
+    public async Task<IActionResult> GetMessages(int userId)
     {
-        private readonly ChatContext _context;
-        public MessagesController(ChatContext context)
-        {
-            _context = context;
-        }
+        var messages = await _context.Messages
+            .Where(m => m.UserId == userId)
+            .OrderByDescending(m => m.Timestamp)
+            .Select(m => new
+            {
+                user = m.Id,
+                message = m.Content,
+            })
+            .ToListAsync();
 
-        [HttpGet("{userId}")]
-        public async Task<IActionResult> GetMessages(int userId)
-        {
-            var messages = await _context.Messages
-                .Where(m => m.UserId == userId)
-                .OrderByDescending(m => m.Timestamp)
-                .ToListAsync();
-            return Ok(messages);
-        }
-        
+        return Ok(messages);
     }
 }
